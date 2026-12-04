@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 110 240 240" width="512" height="512" role="img" aria-label="K · Kilian Párraga">
+<defs><clipPath id="kb"><rect x="0" y="164" width="1640" height="72"/></clipPath></defs>
+
+<rect x="140" y="130" width="36" height="200" rx="6" fill="#F2F0EB"/>
+<path d="M272,145 L196,186 C180,195 160,202 134,210 C108,218 98,242 116,250 C132,256 150,258 168,271 L210,309 Q218,315 234,315 L262,315" fill="none" stroke="#0B0E14" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272,145 L196,186 C180,195 160,202 134,210 C108,218 98,242 116,250 C132,256 150,258 168,271 L210,309 Q218,315 234,315 L262,315" fill="none" stroke="#3FE0C5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#kb)"><rect x="133" y="130" width="50" height="200" rx="0" fill="#0B0E14"/><rect x="140" y="130" width="36" height="200" rx="6" fill="#F2F0EB"/></g>
+<circle cx="152" cy="262" r="7" fill="#FF5577"/>
+</svg>

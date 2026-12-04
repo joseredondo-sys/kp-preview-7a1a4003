@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilian Párraga · De la fibra a la IA</title>
+<meta name="description" content="Pasé de desplegar fibra con 50 técnicos a mi cargo a desplegar IA en empresas. La constante: no me canso.">
+<link rel="icon" href="assets/k-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0E14;--ink2:#121722;--paper:#F2F0EB;--teal:#3FE0C5;--teal-d:#139C88;--coral:#FF5577;--mut:#8B93A3;
+  --disp:'Unbounded',system-ui,sans-serif;--txt:'Bahnschrift','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:#E6E8EC;font-family:var(--txt);-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.h2{font-family:var(--disp);font-weight:800;line-height:.98;letter-spacing:-.015em;font-size:clamp(40px,5.6vw,92px)}
+.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:#C9CDD5;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:15px;padding:15px 26px;border-radius:99px;background:var(--teal);color:var(--ink);transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--teal)}
+.btn.ghost{background:none;color:#E6E8EC;border:1px solid #3b4352}
+.btn.ghost:hover{border-color:var(--teal);box-shadow:none}
+
+/* ---------- precarga ---------- */
+#pre{position:fixed;inset:0;z-index:100;pointer-events:none}
+#pre .half{position:absolute;top:0;bottom:0;width:50.2%;background:var(--ink);overflow:hidden}
+#pre .l{left:0}#pre .r{right:0}
+#pre img{position:absolute;top:50%;width:110px;height:110px;margin-top:-55px;opacity:0}
+#pre .l img{right:-55px}#pre .r img{left:-55px}
+.done #pre{display:none}
+
+/* ---------- navegación ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:22px 4vw;
+  font-size:14px;transition:background .4s,color .4s,backdrop-filter .4s}
+header.solid{background:rgba(11,14,20,.72);backdrop-filter:blur(12px)}
+header.on-paper{color:var(--ink)}header.on-paper.solid{background:rgba(242,240,235,.8)}
+header .logo img{height:34px}
+header nav{margin-left:auto;display:flex;gap:26px}
+header nav a{opacity:.8}header nav a:hover{opacity:1;color:var(--teal)}
+header .btn{padding:10px 18px;font-size:13px;background:none;color:var(--teal);border:1px solid var(--teal)}
+@media (max-width:860px){header nav{display:none}}
+
+/* ---------- carril-fibra (progreso + menú) ---------- */
+#rail.off{opacity:0;pointer-events:none}
+#rail{transition:opacity .4s;position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;height:52vh;width:14px}
+#rail .track{position:absolute;left:6px;top:0;bottom:0;width:2px;background:#2b3343;border-radius:2px}
+#rail .fill{position:absolute;left:6px;top:0;width:2px;height:0;background:var(--teal);border-radius:2px;box-shadow:0 0 8px var(--teal)}
+#rail a{position:absolute;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--ink);border:2px solid #4a5263;transition:.3s}
+#rail a.on{border-color:var(--teal)}
+#rail a.now{background:var(--coral);border-color:var(--coral);box-shadow:0 0 12px var(--coral)}
+#rail a span{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);opacity:0;transition:.3s}
+#rail a:hover span,#rail a.now span{opacity:1}
+body.paper-now #rail .track{background:#cfc9be}
+body.paper-now #rail a{background:var(--paper)}
+@media (max-width:860px){#rail{display:none}}
+
+/* ---------- el hilo ---------- */
+#hilo{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5;overflow:visible}
+#hilo .glow{stroke:var(--teal);stroke-width:14;opacity:.18;filter:blur(6px);fill:none;stroke-linecap:round}
+#hilo .core{stroke:url(#gHilo);stroke-width:5;fill:none;stroke-linecap:round}
+#hilo .hi{stroke:#E8FFFA;stroke-width:1.2;opacity:.7;fill:none;stroke-linecap:round}
+#pulso{position:absolute;z-index:6;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 3px var(--coral),0 0 18px 6px var(--coral),0 0 60px 10px rgba(255,85,119,.5);pointer-events:none;opacity:0}
+
+section{position:relative}
+.wrap{position:relative;z-index:10;padding:0 8vw 0 9vw}
+
+/* ---------- portada ---------- */
+#portada{min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#portada .foto{position:absolute;inset:0;z-index:0}
+#portada .foto img{width:100%;height:100%;object-fit:cover;object-position:78% 30%}
+#portada .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0 18%,rgba(11,14,20,.55) 44%,rgba(11,14,20,0) 62%),linear-gradient(0deg,var(--ink) 0,rgba(11,14,20,0) 22%)}
+#portada .wrap{width:100%;padding-top:90px}
+#portada .kick{margin-bottom:2.2vw}
+#wm{width:min(54vw,860px);height:auto;overflow:visible;margin-left:-1.2vw}
+#wm .pil{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+#wm .bar{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(0)}
+#wm #tilde{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
+#wm #cruce-g{opacity:0}
+#wm #chispa{filter:drop-shadow(0 0 6px #FF5577) drop-shadow(0 0 14px #FF5577)}
+#wm #rep{display:none}
+#portada .frase{margin-top:2.4vw;font-size:clamp(18px,1.55vw,24px);line-height:1.45;max-width:30em;color:#fff;opacity:0;transform:translateY(16px)}
+#portada .frase b{color:var(--teal);font-weight:600}
+#portada .ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(16px)}
+#portada .sigue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:10;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);opacity:0}
+#portada .sigue i{display:block;width:2px;height:34px;margin:10px auto 0;background:linear-gradient(var(--teal),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:860px){
+  #portada .foto img{object-position:50% 20%;content:url(assets/kilian-hero-v.webp)}
+  #portada .foto::after{background:linear-gradient(0deg,var(--ink) 0 40%,rgba(11,14,20,.4) 62%,rgba(11,14,20,0) 80%)}
+  #portada{align-items:flex-end;padding-bottom:90px}#wm{width:92vw}
+}
+
+/* ---------- capítulo 1 · la fibra ---------- */
+#fibra{min-height:120vh;display:flex;align-items:center;overflow:hidden}
+#fibra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.95}
+#fibra::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0 26%,rgba(11,14,20,.7) 44%,rgba(11,14,20,0) 66%),linear-gradient(180deg,var(--ink) 0,rgba(11,14,20,0) 18%,rgba(11,14,20,0) 82%,var(--ink))}
+.cap .h2{margin:22px 0 26px}
+.empalmes{margin-top:34px;display:grid;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.empalmes li{list-style:none;display:flex;gap:14px;align-items:center;opacity:.18;transform:translateX(-10px);transition:opacity .6s,transform .6s}
+.empalmes li b{color:var(--teal);font-weight:600;min-width:6.5em}
+.empalmes li::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--teal);flex:none;transition:.4s}
+.empalmes li.lit{opacity:1;transform:none}
+.empalmes li.lit::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 10px var(--coral)}
+
+/* ---------- capítulo 2 · el salto (papel) ---------- */
+#salto{z-index:8;background:var(--paper);color:var(--ink);min-height:130vh;display:flex;align-items:center;
+  clip-path:polygon(0 12vw,100% 0,100% 100%,0 100%);margin-top:-12vw;padding:16vw 0 10vw}
+#salto .foto{position:absolute;left:0;top:0;bottom:0;width:58%;z-index:0}
+#salto .foto img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+#salto .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--paper) 0,rgba(242,240,235,0) 40%)}
+#salto .wrap{margin-left:auto;width:min(46%,640px);padding:0 6vw 0 0}
+#salto .kick{color:#7d776c}#salto .lead{color:#3a3f4a}
+#salto .empalmes li b{color:var(--teal-d)}
+#salto .empalmes li::before{border-color:var(--teal-d)}
+@media (max-width:860px){#salto .foto{position:relative;width:100%;height:60vw}#salto{display:block}#salto .wrap{width:auto;padding:8vw}}
+
+/* ---------- capítulo 3 · la chispa (fijado) ---------- */
+#la-chispa{height:260vh;z-index:9;background:var(--ink)}
+#la-chispa .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#la-chispa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#la-chispa .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(11,14,20,0) 0 18%,rgba(11,14,20,.55) 62%,rgba(11,14,20,.9))}
+#la-chispa .txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8vw}
+#la-chispa .txt .lead{margin:22px auto 0}
+#la-chispa .flash{position:absolute;inset:0;background:#fff;opacity:0}
+
+/* ---------- capítulo 4 · expertbrain ---------- */
+#expertbrain{padding:16vh 0 18vh;background:var(--ink)}
+#expertbrain .cifras{display:flex;flex-wrap:wrap;gap:5vw;margin:7vh 0 0}
+.cifra .n{font-family:var(--disp);font-weight:800;font-size:clamp(56px,7vw,116px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.cifra .n small{font-size:.38em;color:var(--teal);margin-left:.1em}
+.cifra .l{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa2b1;line-height:1.7}
+.parte{margin-top:9vh;max-width:560px;background:#10151f;border:1px solid #2c3546;border-radius:18px;padding:26px 28px;opacity:0;transform:translateY(30px);transition:.8s}
+.parte.lit{opacity:1;transform:none}
+.parte .t{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);display:flex;gap:10px;align-items:center}
+.parte .t::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px var(--coral)}
+.parte h3{font-weight:600;font-size:19px;line-height:1.35;color:#fff;margin:12px 0 14px}
+.parte .row{display:flex;justify-content:space-between;border-top:1px dashed #2c3546;padding:11px 0;font-family:var(--mono);font-size:13px;letter-spacing:.05em}
+.parte .row b{color:#fff}
+.sectores{margin-top:8vh;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d6678}
+.fin{padding:12vh 0 16vh;text-align:center}
+.fin .kick{color:var(--teal)}
+
+
+/* ---------- 05b · servicios ---------- */
+#servicios{padding:14vh 0 10vh;background:var(--ink)}
+#servicios .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;margin-top:8vh}
+.svc-list{list-style:none}
+.svc-list li{font-family:var(--disp);font-weight:700;font-size:clamp(24px,2.7vw,44px);line-height:1.18;padding:3.2vh 0;color:#353d4d;transition:color .4s;display:flex;align-items:center;gap:18px;cursor:default}
+.svc-list li::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:transparent;transition:.4s}
+.svc-list li.on{color:#fff}
+.svc-list li.on::before{background:var(--coral);box-shadow:0 0 14px var(--coral)}
+.svc-panel{position:sticky;top:38vh;align-self:start}
+.svc-panel .d{font-size:clamp(18px,1.5vw,23px);line-height:1.5;color:#C9CDD5;min-height:5em;transition:opacity .3s}
+.svc-panel .n{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--teal);margin-bottom:14px}
+@media (max-width:860px){#servicios .grid{grid-template-columns:1fr}.svc-panel{display:none}.svc-list li{color:#fff}}
+
+/* ---------- 06 · productos (tarjetas apiladas) ---------- */
+#productos{padding:14vh 0 6vh;background:var(--ink)}
+.stack{margin-top:8vh;position:relative}
+.pcard{position:sticky;top:14vh;height:72vh;min-height:520px;margin-bottom:6vh;border-radius:28px;overflow:hidden;background:#10151f;border:1px solid #2c3546;
+  display:grid;grid-template-columns:1.1fr 1fr;transform-origin:50% 0;box-shadow:0 40px 80px -40px #000;--dim:0}
+.pcard::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--dim);pointer-events:none;border-radius:inherit}
+.pcard .img{position:relative;background:#06080c}
+.pcard .img img{width:100%;height:100%;object-fit:cover}
+.pcard .body{padding:5vh 4vw;display:flex;flex-direction:column;justify-content:center}
+.pcard h3{font-family:var(--disp);font-weight:800;font-size:clamp(34px,3.6vw,58px);line-height:1;letter-spacing:-.01em}
+.pcard .claim{font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:#fff;margin:18px 0 22px}
+.pcard ul{list-style:none;display:grid;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa2b1}
+.pcard ul li::before{content:"— ";color:var(--teal)}
+.pcard .estado{margin-top:24px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:flex;gap:10px;align-items:center}
+.pcard .estado::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.pcard .estado.prueba{color:#f1c27d}.pcard .estado.prueba::before{background:#f1c27d;box-shadow:0 0 10px #f1c27d}
+@media (max-width:860px){.pcard{grid-template-columns:1fr;grid-template-rows:42% 1fr;height:auto;min-height:80vh}}
+
+/* ---------- 07 · lo que enseño ---------- */
+#canal{min-height:110vh;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+#canal .foto{position:absolute;top:0;bottom:0;left:0;right:38%}
+#canal .foto img{width:100%;height:100%;object-fit:cover;object-position:32% 50%}
+#canal .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--ink) 0,rgba(11,14,20,0) 30%),linear-gradient(180deg,var(--ink),rgba(11,14,20,0) 16%,rgba(11,14,20,0) 84%,var(--ink))}
+#canal .wrap{margin-left:auto;width:min(50%,700px);padding:0 6vw 0 0}
+#canal .cifras{display:flex;flex-wrap:wrap;gap:2vw 3.5vw;margin:5vh 0 4vh}
+#canal .redes{display:flex;gap:10px;flex-wrap:wrap}
+#newsletter{margin-top:5vh;padding:26px;border:1px solid #2c3546;border-radius:20px;background:rgba(16,21,31,.8);backdrop-filter:blur(6px)}
+#newsletter h3{font-family:var(--disp);font-weight:700;font-size:20px}
+#newsletter p{color:#9aa2b1;font-size:15px;margin:6px 0 16px}
+#newsletter form{display:flex;border:1px solid #3b4352;border-radius:99px;overflow:hidden}
+#newsletter input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:14px 20px;outline:none}
+#newsletter button{border:0;background:var(--teal);color:var(--ink);font:inherit;font-weight:600;padding:0 24px;cursor:pointer}
+#newsletter .ok{display:none;color:var(--teal);font-family:var(--mono);font-size:13px;margin-top:12px}
+@media (max-width:860px){#canal .wrap{width:auto;padding:60vw 8vw 10vw}}
+
+/* ---------- 08 · no me canso ---------- */
+#cierre{min-height:120vh;display:grid;place-items:center;text-align:center;padding:14vh 0;background:var(--ink);overflow:hidden}
+#cierre .k{position:relative;width:min(62vh,84vw);aspect-ratio:1;margin:0 auto 2vh}
+#cierre .k video{width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
+#cierre h2{font-size:clamp(56px,9vw,150px)}
+#cierre .vision{max-width:44em;margin:4vh auto 0;color:#C9CDD5;font-size:clamp(17px,1.35vw,21px);line-height:1.6}
+#cierre .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:5vh}
+
+/* ---------- pie ---------- */
+footer{background:var(--paper);color:var(--ink);padding:10vh 9vw 4vh;position:relative;z-index:10}
+footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:5vw;align-items:start}
+footer img{width:min(380px,80%)}
+footer .m{font-family:var(--mono);font-size:13px;letter-spacing:.06em;line-height:2;color:#3a3f4a}
+footer .m b{color:var(--teal-d)}
+footer .links a{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:2.2}
+footer .links a:hover{color:var(--teal-d)}
+footer .legal{margin-top:8vh;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:#8d887e;letter-spacing:.06em}
+@media (max-width:860px){footer .top{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .pcard{position:relative}
+  #la-chispa{height:auto}#la-chispa .stage{position:relative}
+  .empalmes li,.parte{opacity:1;transform:none}
+  #portada .sigue i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><div class="half l"><img src="assets/k-simbolo.svg" alt=""></div><div class="half r"><img src="assets/k-simbolo.svg" alt=""></div></div>
+
+<header id="top">
+  <a class="logo" href="#portada" aria-label="Inicio"><img src="assets/k-simbolo.svg" alt=""></a>
+  <nav><a href="#fibra">Historia</a><a href="#expertbrain">ExpertBrain</a><a href="#productos">Productos</a><a href="#canal">Canal</a></nav>
+  <a class="btn" href="mailto:kilian.parraga@gmail.com">Hablemos</a>
+</header>
+
+<div id="rail" aria-label="Capítulos">
+  <div class="track"></div><div class="fill"></div>
+  <a href="#portada" data-sec="portada"><span>Inicio</span></a>
+  <a href="#fibra" data-sec="fibra"><span>La fibra</span></a>
+  <a href="#salto" data-sec="salto"><span>El salto</span></a>
+  <a href="#la-chispa" data-sec="la-chispa"><span>La chispa</span></a>
+  <a href="#expertbrain" data-sec="expertbrain"><span>ExpertBrain</span></a>
+  <a href="#servicios" data-sec="servicios"><span>Servicios</span></a>
+  <a href="#productos" data-sec="productos"><span>Productos</span></a>
+  <a href="#canal" data-sec="canal"><span>Canal</span></a>
+  <a href="#cierre" data-sec="cierre"><span>No me canso</span></a>
+</div>
+
+<svg id="hilo" aria-hidden="true"><defs><linearGradient id="gHilo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#139C88"/><stop offset=".5" stop-color="#3FE0C5"/><stop offset="1" stop-color="#139C88"/></linearGradient></defs>
+  <path class="glow"/><path class="core"/><path class="hi"/></svg>
+<div id="pulso" aria-hidden="true"></div>
+
+<main>
+<!-- 01 · PORTADA -->
+<section id="portada">
+  <div class="foto"><img src="assets/kilian-hero.webp" alt="Kilian Párraga con los brazos cruzados, chaqueta azul marino y camiseta blanca"></div>
+  <div class="wrap">
+    <p class="kick">Barcelona → Tenerife · Fundador de ExpertBrain</p>
+    <h1 class="sr" style="position:absolute;left:-9999px">Kilian Párraga</h1>
+    <svg id="wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 780" role="img" aria-label="Kilian Párraga">
+<title>Kilian Párraga</title>
+<defs>
+<clipPath id="u0"><rect x="0" y="164" width="1640" height="72"/></clipPath>
+<clipPath id="u1"><rect x="0" y="288" width="1640" height="42"/></clipPath>
+<clipPath id="u2"><rect x="0" y="285" width="1640" height="45"/></clipPath>
+<clipPath id="u3"><rect x="0" y="300" width="1640" height="30"/></clipPath>
+<clipPath id="u4"><rect x="0" y="288" width="1640" height="42"/></clipPath>
+<clipPath id="u5"><rect x="0" y="236" width="1640" height="94"/></clipPath>
+<clipPath id="u6"><rect x="0" y="130" width="1640" height="200"/></clipPath>
+<clipPath id="u7"><rect x="0" y="526" width="1640" height="114"/></clipPath>
+<clipPath id="u8"><rect x="0" y="440" width="1640" height="200"/></clipPath>
+<clipPath id="u9"><rect x="0" y="440" width="1640" height="200"/></clipPath>
+<clipPath id="u10"><rect x="0" y="440" width="1640" height="60"/></clipPath>
+</defs>
+<g id="pilares">
+<rect x="140" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-K" class="pil" data-k="K"/>
+<rect x="330" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-I1" class="pil" data-k="I1"/>
+<rect x="440" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-L" class="pil" data-k="L"/>
+<rect x="440" y="300" width="100" height="30" rx="6" fill="#F2F0EB" id="p-Lf" class="pil" data-k="Lf"/>
+<rect x="600" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-I2" class="pil" data-k="I2"/>
+<rect x="890" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-N1" class="pil" data-k="N1"/>
+<rect x="1050" y="130" width="36" height="200" rx="6" fill="#F2F0EB" id="p-N2" class="pil" data-k="N2"/>
+<rect x="140" y="440" width="36" height="200" rx="6" fill="#F2F0EB" id="p-P" class="pil" data-k="P"/>
+<rect x="520" y="440" width="36" height="200" rx="6" fill="#F2F0EB" id="p-R1" class="pil" data-k="R1"/>
+<rect x="720" y="440" width="36" height="200" rx="6" fill="#F2F0EB" id="p-R2" class="pil" data-k="R2"/>
+<rect x="708" y="246" width="104" height="26" rx="5" fill="#F2F0EB" id="A_bar" class="bar"/>
+<rect x="348" y="556" width="104" height="26" rx="5" fill="#F2F0EB" id="Aa_bar" class="bar"/>
+<rect x="903" y="556" width="104" height="26" rx="5" fill="#F2F0EB" id="A2_bar" class="bar"/>
+<rect x="1340" y="556" width="104" height="26" rx="5" fill="#F2F0EB" id="A3_bar" class="bar"/>
+</g>
+<path id="halo-1" d="M272,145 L196,186 C180,195 160,202 134,210 C108,218 98,242 116,250 C132,256 150,258 168,271 L210,309 Q218,315 234,315 L662,315 Q680,315 687,299 L752,162 Q760,145 768,162 L833,299 Q840,315 858,315 L890,315 Q908,315 908,297 L908,165 Q908,145 922,160 L1056,302 Q1068,315 1086,315 L1140,315 C1203,315 1203,362 1140,362 L200,362 C90,362 90,455 158,455 L230,455 C292,455 292,550 230,550 L170,550 Q158,550 158,562 L158,610 Q158,625 176,625 L302,625 Q320,625 327,609 L392,472 Q400,455 408,472 L473,609 Q480,625 498,625 L520,625 Q538,625 538,607 L538,473 Q538,455 556,455 L600,455 C657,455 657,550 600,550 L592,550 C566,550 563,557 574,568 L626,618 Q633,625 648,625 L720,625 Q738,625 738,607 L738,473 Q738,455 756,455 L800,455 C857,455 857,550 800,550 L792,550 C766,550 763,557 774,568 L842,612 Q864,632 880,609 L947,472 Q955,455 963,472 L1028,609 Q1035,625 1053,625 L1110,625 C1150,625 1158,556 1196,556 L1248,556 Q1268,556 1267.6,576 A88,88 0 0 1 1104.4,510 A88,88 0 0 1 1253.4,486.4" fill="none" stroke="#0B0E14" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" class="halo t1"/>
+<path id="halo-2" d="M1312,625 L1384,472 Q1392,455 1400,472 L1465,609 Q1472,625 1492,625" fill="none" stroke="#0B0E14" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" class="halo t2"/>
+<g clip-path="url(#u10)"><rect x="140" y="440" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="P"/></g>
+<path id="cinta-1" d="M272,145 L196,186 C180,195 160,202 134,210 C108,218 98,242 116,250 C132,256 150,258 168,271 L210,309 Q218,315 234,315 L662,315 Q680,315 687,299 L752,162 Q760,145 768,162 L833,299 Q840,315 858,315 L890,315 Q908,315 908,297 L908,165 Q908,145 922,160 L1056,302 Q1068,315 1086,315 L1140,315 C1203,315 1203,362 1140,362 L200,362 C90,362 90,455 158,455 L230,455 C292,455 292,550 230,550 L170,550 Q158,550 158,562 L158,610 Q158,625 176,625 L302,625 Q320,625 327,609 L392,472 Q400,455 408,472 L473,609 Q480,625 498,625 L520,625 Q538,625 538,607 L538,473 Q538,455 556,455 L600,455 C657,455 657,550 600,550 L592,550 C566,550 563,557 574,568 L626,618 Q633,625 648,625 L720,625 Q738,625 738,607 L738,473 Q738,455 756,455 L800,455 C857,455 857,550 800,550 L792,550 C766,550 763,557 774,568 L842,612 Q864,632 880,609 L947,472 Q955,455 963,472 L1028,609 Q1035,625 1053,625 L1110,625 C1150,625 1158,556 1196,556 L1248,556 Q1268,556 1267.6,576 A88,88 0 0 1 1104.4,510 A88,88 0 0 1 1253.4,486.4" fill="none" stroke="#3FE0C5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" class="cinta t1"/>
+<path id="cinta-2" d="M1312,625 L1384,472 Q1392,455 1400,472 L1465,609 Q1472,625 1492,625" fill="none" stroke="#3FE0C5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" class="cinta t2"/>
+<path id="hasta-g" d="M272,145 L196,186 C180,195 160,202 134,210 C108,218 98,242 116,250 C132,256 150,258 168,271 L210,309 Q218,315 234,315 L662,315 Q680,315 687,299 L752,162 Q760,145 768,162 L833,299 Q840,315 858,315 L890,315 Q908,315 908,297 L908,165 Q908,145 922,160 L1056,302 Q1068,315 1086,315 L1140,315 C1203,315 1203,362 1140,362 L200,362 C90,362 90,455 158,455 L230,455 C292,455 292,550 230,550 L170,550 Q158,550 158,562 L158,610 Q158,625 176,625 L302,625 Q320,625 327,609 L392,472 Q400,455 408,472 L473,609 Q480,625 498,625 L520,625 Q538,625 538,607 L538,473 Q538,455 556,455 L600,455 C657,455 657,550 600,550 L592,550 C566,550 563,557 574,568 L626,618 Q633,625 648,625 L720,625 Q738,625 738,607 L738,473 Q738,455 756,455 L800,455 C857,455 857,550 800,550 L792,550 C766,550 763,557 774,568 L842,612 Q864,632 880,609 L947,472 Q955,455 963,472 L1028,609 Q1035,625 1053,625 L1110,625 C1150,625 1158,556 1196,556 L1248,556 Q1268,556 1267.6,576" fill="none" stroke="none"/>
+<path id="puntada" d="M1253.4,486.4 C1296,410 1352,520 1312,625" fill="none" stroke="none"/>
+<g id="cruces">
+<g clip-path="url(#u0)"><rect x="133" y="130" width="50" height="200" rx="0" fill="#0B0E14" class="pil" data-k="K"/><rect x="140" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="K"/></g>
+<g clip-path="url(#u1)"><rect x="323" y="130" width="50" height="200" rx="0" fill="#0B0E14" class="pil" data-k="I1"/><rect x="330" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="I1"/></g>
+<g clip-path="url(#u2)"><rect x="433" y="130" width="50" height="200" rx="0" fill="#0B0E14" class="pil" data-k="L"/><rect x="440" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="L"/></g>
+<g clip-path="url(#u3)"><rect x="433" y="300" width="114" height="30" rx="0" fill="#0B0E14" class="pil" data-k="Lf"/><rect x="440" y="300" width="100" height="30" rx="6" fill="#F2F0EB" class="pil" data-k="Lf"/></g>
+<g clip-path="url(#u4)"><rect x="593" y="130" width="50" height="200" rx="0" fill="#0B0E14" class="pil" data-k="I2"/><rect x="600" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="I2"/></g>
+<g clip-path="url(#u5)"><rect x="1043" y="130" width="50" height="200" rx="0" fill="#0B0E14" class="pil" data-k="N2"/><rect x="1050" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="N2"/></g>
+<g clip-path="url(#u6)"><rect x="890" y="130" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="N1"/></g>
+<g clip-path="url(#u7)"><rect x="140" y="440" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="P"/></g>
+<g clip-path="url(#u8)"><rect x="520" y="440" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="R1"/></g>
+<g clip-path="url(#u9)"><rect x="720" y="440" width="36" height="200" rx="6" fill="#F2F0EB" class="pil" data-k="R2"/></g>
+<g id="cruce-g"><path d="M1178.3,630.7 A88,88 0 0 1 1109.8,587" fill="none" stroke="#0B0E14" stroke-width="44" stroke-linecap="butt"/><path d="M1201.3,629.7 A88,88 0 0 1 1101,565.8" fill="none" stroke="#3FE0C5" stroke-width="30" stroke-linecap="butt"/></g>
+</g>
+<path id="tilde" d="M404,428 L426,396 L444,396 L422,428 Z" fill="#FF5577"/>
+<circle id="chispa" r="9" fill="#FF5577" opacity="0"/>
+</svg>
+    <p class="frase">Pasé de desplegar fibra con 50 técnicos a mi cargo a desplegar IA en empresas. <b>La constante: no me canso.</b></p>
+    <div class="ctas"><a class="btn" href="mailto:kilian.parraga@gmail.com">Hablemos de tu proyecto</a><a class="btn ghost" href="#newsletter">Recibe la newsletter</a></div>
+  </div>
+  <div class="sigue" data-hilo-start>Sigue el hilo<i></i></div>
+</section>
+
+<!-- 02 · LA FIBRA -->
+<section id="fibra" class="cap">
+  <video src="assets/fibra.mp4" poster="assets/fibra-poster.webp" autoplay muted loop playsinline></video>
+  <div class="wrap">
+    <p class="kick" data-hilo="0.06">Capítulo 1 · 2012 – 2018</p>
+    <h2 class="h2">Primero fue<br>la fibra.</h2>
+    <p class="lead">Estudié Telecomunicaciones y entré en ANPANE Telecom como ingeniero en prácticas. Cinco años después era jefe de ingeniería, con unas 50 personas desplegando fibra óptica hasta las casas. Ahí aprendí lo que no enseña ningún curso: liderar un equipo y delegar.</p>
+    <ul class="empalmes">
+      <li data-node><b>2012–2014</b>FP Telecomunicaciones</li>
+      <li data-node><b>2013–2018</b>Prácticas → jefe de ingeniería</li>
+      <li data-node><b>≈ 50</b>técnicos · fibra hasta casa</li>
+    </ul>
+  </div>
+  <span data-hilo="0.05" style="position:absolute;bottom:6vh"></span>
+</section>
+
+<!-- 03 · EL SALTO -->
+<section id="salto" class="cap">
+  <div class="foto"><img src="assets/salto.webp" alt=""></div>
+  <div class="wrap">
+    <p class="kick">Capítulo 2 · 2019 – 2022</p>
+    <h2 class="h2" style="font-size:clamp(36px,4.6vw,76px)">Dejé un buen puesto para empezar de cero.</h2>
+    <p class="lead">En 2019 dejé el empleo para emprender. Pasé unos meses estudiando tecnología nueva y en 2020 me establecí como autónomo en Tenerife. Desde entonces he fundado y levantado varias empresas: inversión inmobiliaria, organización de procesos para autónomos y pymes, y el 50 % de Becars.es, alquiler de coches en Tenerife.</p>
+    <ul class="empalmes" data-reveal>
+      <li><b>2019</b>Salto al emprendimiento</li>
+      <li><b>2020</b>Barcelona → Tenerife</li>
+      <li><b>2021</b>Procesos para pymes</li>
+      <li><b>2022</b>Socio de Becars.es</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 04 · LA CHISPA -->
+<section id="la-chispa">
+  <div class="stage">
+    <video muted playsinline preload="auto" poster="assets/chispa-poster.webp" data-src="assets/chispa-scrub.mp4"></video>
+    <div class="vig"></div>
+    <div class="txt">
+      <p class="kick">Capítulo 3 · finales de 2022</p>
+      <h2 class="h2" style="margin-top:20px">Y entonces<br>salió ChatGPT.</h2>
+      <p class="lead">Me impresionó tanto que me puse a estudiar IA nada más salir. No he parado desde entonces.</p>
+    </div>
+    <div class="flash"></div>
+  </div>
+</section>
+
+<!-- 05 · EXPERTBRAIN -->
+<section id="expertbrain" class="cap">
+  <span data-hilo="0.05" style="position:absolute;top:2vh"></span>
+  <div class="wrap">
+    <p class="kick">Capítulo 4 · 2024 → hoy</p>
+    <h2 class="h2">En 2024 fundé<br>ExpertBrain.</h2>
+    <p class="lead">Integramos IA y automatización en pymes y administraciones públicas de toda España y Latinoamérica. Sin demos: sistemas que se usan cada día.</p>
+    <div class="cifras">
+      <div class="cifra" data-node><div class="n"><span data-count="10" data-pre="+">0</span></div><div class="l">sistemas de IA<br>entregados y en uso</div></div>
+      <div class="cifra" data-node><div class="n"><span data-count="4100">0</span><small>h</small></div><div class="l">liberadas cada año<br>(estimación conservadora)</div></div>
+      <div class="cifra" data-node><div class="n"><span data-count="3">0</span></div><div class="l">ayuntamientos<br>de Tenerife</div></div>
+    </div>
+    <div class="parte" data-node>
+      <div class="t">Empalme destacado</div>
+      <h3>Asistente de atención ciudadana para un ayuntamiento de Tenerife</h3>
+      <div class="row"><span>Idiomas</span><b>20</b></div>
+      <div class="row"><span>Consultas resueltas · 7 meses</span><b>4.802</b></div>
+      <div class="row"><span>Sin intervención humana</span><b>90 %</b></div>
+      <div class="row"><span>Coste por consulta</span><b>0,027 €</b></div>
+    </div>
+    <p class="sectores">Administración pública · Hostelería · Salud · Agricultura · Construcción · Energía</p>
+    <p style="margin-top:5vh"><a class="btn ghost" href="https://expertbrain.ai" target="_blank" rel="noopener">Ver ExpertBrain →</a></p>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <p class="kick">Qué hago hoy</p>
+    <h2 class="h2" style="font-size:clamp(36px,4.6vw,76px)">Sistemas que trabajan<br>mientras tú trabajas.</h2>
+    <div class="grid">
+      <ul class="svc-list">
+        <li data-d="Citas, captación y cualificación de clientes potenciales y atención al cliente, directamente en WhatsApp.">Agentes de IA para WhatsApp</li>
+        <li data-d="Asistentes que responden con la documentación de tu propia empresa o institución.">Asistentes con tu documentación</li>
+        <li data-d="Conecto las herramientas que ya usas para que el trabajo repetitivo se haga solo.">Automatizaciones e integraciones</li>
+        <li data-d="CRM, ERP y plataformas hechas a la medida de cómo trabajas.">CRM, ERP y plataformas a medida</li>
+        <li data-d="Webs y anuncios en vídeo producidos con IA.">Webs y vídeos hechos con IA</li>
+        <li data-d="Auditorías y diagnósticos: qué te conviene automatizar con IA y por dónde empezar.">Auditorías de IA</li>
+        <li data-d="Formación para comercios y equipos, presencial y online, también subvencionada por ayuntamientos.">Formación en IA</li>
+        <li data-d="Mantenimiento y soporte mensual para que todo siga funcionando.">Mantenimiento y soporte</li>
+      </ul>
+      <div class="svc-panel"><div class="n">01 / 08</div><p class="d"></p><p style="margin-top:28px"><a class="btn" href="mailto:kilian.parraga@gmail.com">Hablemos de tu proyecto</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · LO QUE CONSTRUYO -->
+<section id="productos">
+  <div class="wrap">
+    <p class="kick" data-node-hilo>Capítulo 5 · productos propios</p>
+    <h2 class="h2">Lo que construyo.</h2>
+    <p class="lead" style="margin-top:22px">Lo que funciona en los clientes lo convierto en producto.</p>
+    <div class="stack">
+      <article class="pcard">
+        <div class="img"><img src="assets/producto-gastroflow.webp" alt="" loading="lazy"></div>
+        <div class="body"><p class="kick">El proyecto estrella</p><h3>GastroFlow</h3>
+          <p class="claim">El sistema que le dice a un restaurante cuánto gana con cada plato.</p>
+          <ul><li>Reservas propias sin comisiones</li><li>Conexión con el TPV</li><li>Stock, mermas y escandallos</li><li>Pedidos automáticos con IA</li><li>Albaranes y banco que se concilian solos</li></ul>
+          <p class="estado">Reservas en marcha · resto en pruebas en 5 restaurantes</p></div>
+      </article>
+      <article class="pcard">
+        <div class="img"><img src="assets/producto-brainie.webp" alt="" loading="lazy"></div>
+        <div class="body"><p class="kick">Código abierto</p><h3>Brainie</h3>
+          <p class="claim">Mi Jarvis: un asistente de IA que está contigo 24/7 y al que le pides lo que quieras.</p>
+          <ul><li>Hoy vive en el ordenador</li><li>Pronto, en muchos más sitios</li></ul>
+          <p style="margin-top:24px"><a class="btn ghost" href="https://github.com/expertbrainai" target="_blank" rel="noopener">Ver en GitHub →</a></p></div>
+      </article>
+      <article class="pcard">
+        <div class="img"><img src="assets/producto-metrifun.webp" alt="" loading="lazy"></div>
+        <div class="body"><p class="kick">Redes sociales</p><h3>Metrifun</h3>
+          <p class="claim">Publica y gestiona tus redes sociales desde un solo sitio.</p>
+          <p class="estado prueba">En pruebas</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · LO QUE ENSEÑO -->
+<section id="canal">
+  <div class="foto"><img src="assets/play.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <p class="kick">Capítulo 6 · desde septiembre de 2025</p>
+    <h2 class="h2" style="font-size:clamp(36px,4.4vw,72px);margin-top:20px">Lo pruebo antes que nadie. Y lo cuento.</h2>
+    <p class="lead" style="margin-top:22px">Cada herramienta de IA que recomiendo la he probado antes en primera persona. Lo enseño en YouTube, en español: vídeos largos los martes y los viernes.</p>
+    <div class="cifras">
+      <div class="cifra" data-node><div class="n" style="font-size:clamp(36px,3.4vw,58px)"><span data-count="15000" data-pre="≈">0</span></div><div class="l">suscriptores<br>en YouTube</div></div>
+      <div class="cifra" data-node><div class="n" style="font-size:clamp(36px,3.4vw,58px)"><span data-count="3000" data-pre="+">0</span></div><div class="l">seguidores<br>en TikTok</div></div>
+    </div>
+    <div class="redes"><a class="btn" href="https://www.youtube.com/@kilianparragaia" target="_blank" rel="noopener">Ver el canal →</a><a class="btn ghost" href="#" aria-disabled="true">TikTok</a></div>
+    <div id="newsletter">
+      <h3>La newsletter</h3>
+      <p>Lo que pruebo y lo que funciona, en tu correo. La academia de IA, en construcción.</p>
+      <form><input type="email" required placeholder="tu@email.com" aria-label="Tu correo"><button type="submit">Suscribirme</button></form>
+      <p class="ok">¡Apuntado! (prototipo: aún no se envía a ningún sitio)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · NO ME CANSO -->
+<section id="cierre">
+  <div>
+    <div class="k" data-hilo-end-k><video src="assets/k-giro.mp4" autoplay muted loop playsinline></video></div>
+    <p class="kick">Hacia dónde voy</p>
+    <h2 class="h2" style="margin-top:2vh">No me canso.</h2>
+    <p class="vision">Quiero que ExpertBrain sea la referencia en IA y en acompañamiento a pymes en Canarias y en toda España. Lo siguiente: licitaciones públicas, hacer crecer GastroFlow, llevar Brainie del ordenador a muchos más sitios y lanzar la academia de IA.</p>
+    <div class="ctas"><a class="btn" href="mailto:kilian.parraga@gmail.com">Hablemos de tu proyecto</a><a class="btn ghost" href="#newsletter">Recibe la newsletter</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="top">
+    <div><img src="assets/wordmark-claro.svg" alt="Kilian Párraga"><p class="m" style="margin-top:3vh">De Barcelona · vive en Tenerife<br><b>kilian.parraga@gmail.com</b></p></div>
+    <div class="links"><a href="https://www.youtube.com/@kilianparragaia" target="_blank" rel="noopener">YouTube ↗</a><a href="#">TikTok ↗</a><a href="https://www.linkedin.com/in/kilian-p%C3%A1rraga-nevado-9494852b3" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/expertbrainai" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="links"><a href="https://expertbrain.ai" target="_blank" rel="noopener">ExpertBrain ↗</a><a href="https://becars.es" target="_blank" rel="noopener">Becars ↗</a><a href="#newsletter">Newsletter</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Kilian Párraga</span><span>Aviso legal · Privacidad · Cookies</span></div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const EASE = 'cubic-bezier(.65,0,.35,1)';
+
+// inversa aproximada de la curva EASE: qué fracción de tiempo corresponde a una fracción de recorrido
+function invEase(y) {
+  const b = (t, p1, p2) => 3 * (1 - t) * (1 - t) * t * p1 + 3 * (1 - t) * t * t * p2 + t * t * t;
+  const tForX = x => { let a = 0, c = 1; for (let i = 0; i < 30; i++) { const m = (a + c) / 2; (b(m, .65, .35) < x) ? a = m : c = m; } return (a + c) / 2; };
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; (b(tForX(m), 0, 1) < y) ? lo = m : hi = m; }
+  return (lo + hi) / 2;
+}
+
+function play() {
+  document.getAnimations().forEach(a => a.cancel());
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const k = reduce ? 0 : 1;
+  const order = ['K', 'I1', 'L', 'Lf', 'I2', 'N1', 'N2', 'P', 'R1', 'R2'];
+
+  // 1 · los pilares se levantan
+  $$('.pil').forEach(el => {
+    const i = order.indexOf(el.dataset.k);
+    el.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+      { duration: 650 * k, delay: i * 70 * k, easing: 'cubic-bezier(.2,.9,.25,1.15)', fill: 'forwards' });
+  });
+
+  // 2 · la cinta se dibuja sola desde la K
+  const t0 = 500 * k, D1 = 3200 * k, DS = 480 * k, D2 = 520 * k;
+  const L1 = $('#cinta-1').getTotalLength(), L2 = $('#cinta-2').getTotalLength();
+  const draw = (sel, L, delay, dur) => $$(sel).forEach(el => {
+    el.style.strokeDasharray = L;
+    el.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur, delay, easing: EASE, fill: 'both' });
+  });
+  draw('.t1', L1, t0, D1);
+
+  // el tramo de la G que pasa por encima aparece cuando la cinta llega a él
+  const fracG = ($('#hasta-g').getTotalLength() + 112) / L1;
+  $('#cruce-g').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 60 * k, delay: t0 + D1 * invEase(fracG), fill: 'forwards' });
+
+  // 3 · la puntada: una chispa recorre el hilo por detrás del lienzo hasta la última A
+  const st = $('#puntada'), Ls = st.getTotalLength(), tS = t0 + D1, kf = [];
+  for (let i = 0; i <= 24; i++) {
+    const p = st.getPointAtLength(Ls * i / 24);
+    kf.push({ transform: `translate(${p.x}px,${p.y}px)`, opacity: (i === 0 || i === 24) ? 0 : 1 });
+  }
+  $('#chispa').animate(kf, { duration: DS, delay: tS, easing: 'ease-in-out', fill: 'both' });
+  draw('.t2', L2, tS + DS, D2);
+
+  // 4 · travesaños y tilde coral
+  const tEnd = tS + DS + D2;
+  $$('.bar').forEach((el, i) => el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+    { duration: 420 * k, delay: (tEnd - 200 + i * 90) * k, easing: 'cubic-bezier(.2,.9,.25,1.2)', fill: 'forwards' }));
+  $('#tilde').animate([{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: .6 }, { transform: 'scale(1)' }],
+    { duration: 520 * k, delay: (tEnd + 220) * k, easing: 'ease-out', fill: 'forwards' });
+}
+
+
+window.playWordmark = play;
+
+})();
+</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* scroll suave */
+let lenis = null;
+if (!REDUCE && window.Lenis) {
+  lenis = new Lenis({ lerp: .09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -10 }); } }));
+}
+
+/* ---------- precarga + portada ---------- */
+function portada() {
+  window.playWordmark && window.playWordmark();
+  const d = REDUCE ? 0 : 4.6;
+  gsap.to('#portada .frase', { opacity: 1, y: 0, duration: .9, delay: d * .55, ease: 'power3.out' });
+  gsap.to('#portada .ctas', { opacity: 1, y: 0, duration: .9, delay: d * .55 + .15, ease: 'power3.out' });
+  gsap.to('#portada .sigue', { opacity: 1, duration: .8, delay: d });
+}
+if (REDUCE || sessionStorage.getItem('kp-pre')) { document.documentElement.classList.add('done'); portada(); }
+else {
+  sessionStorage.setItem('kp-pre', 1);
+  gsap.timeline({ onComplete: () => document.documentElement.classList.add('done') })
+    .to('#pre img', { opacity: 1, scale: 1.08, duration: .7, ease: 'power2.out' })
+    .to('#pre img', { scale: 1, duration: .4 })
+    .add(portada, '+=0.05')
+    .to('#pre .l', { xPercent: -100, duration: 1, ease: 'expo.inOut' }, '<')
+    .to('#pre .r', { xPercent: 100, duration: 1, ease: 'expo.inOut' }, '<');
+}
+
+/* ---------- cabecera ---------- */
+ScrollTrigger.create({ start: 60, onUpdate: s => $('#top').classList.toggle('solid', s.scroll() > 60) });
+ScrollTrigger.create({ trigger: '#salto', start: 'top 60', end: 'bottom 60', toggleClass: { targets: ['#top', 'body'], className: 'on-paper' },
+  onToggle: s => document.body.classList.toggle('paper-now', s.isActive) });
+
+ScrollTrigger.create({ trigger: 'footer', start: 'top 85%', toggleClass: { targets: '#rail', className: 'off' } });
+
+/* ---------- el hilo: una fibra que baja por la página y se dibuja con el scroll ---------- */
+const svg = $('#hilo'), P = $$('#hilo path'), pulso = $('#pulso');
+let L = 0, pathEl = P[1];
+function absY(el) { const r = el.getBoundingClientRect(); return r.top + scrollY; }
+function absX(el) { const r = el.getBoundingClientRect(); return r.left + scrollX; }
+function build() {
+  svg.setAttribute('height', 0); svg.style.height = '0px';
+  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
+  svg.style.height = '';
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const s = $('[data-hilo-start]'), e = $('[data-hilo-end-k]');
+  const pts = [[W / 2, absY(s) + s.offsetHeight + 4]];
+  // baja hasta la fibra y se tiende hacia la izquierda, junto a los empalmes
+  const fib = $('#fibra'), fy = absY(fib), fh = fib.offsetHeight;
+  pts.push([W * .5, fy + fh * .05], [W * .05, fy + fh * .28], [W * .045, fy + fh * .72], [W * .62, fy + fh * .98]);
+  // entra por detrás del papel (el salto) y reaparece en ExpertBrain
+  const eb = $('#expertbrain'), ey = absY(eb), eh = eb.offsetHeight;
+  pts.push([W * .9, ey - 40], [W * .05, ey + eh * .12], [W * .05, ey + eh * .55], [W * .05, ey + eh * .98]);
+  const sv = $('#servicios'), sy = absY(sv), sh = sv.offsetHeight;
+  pts.push([W * .055, sy + sh * .45], [W * .055, sy + sh * .95]);
+  const pr = $('#productos'), py = absY(pr);
+  pts.push([W * .04, py + 200], [W * .04, py + pr.offsetHeight * .95]);
+  const ca = $('#canal'), cy = absY(ca), ch = ca.offsetHeight;
+  pts.push([W * .3, cy + ch * .08], [W * .1, cy + ch * .35], [W * .1, cy + ch * .92]);
+  const ky = absY(e), kh = e.offsetHeight;   // el hilo llega a la K y se anuda en ella
+  pts.push([W / 2, ky + kh * .12], [W / 2, ky + kh * .45]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y1 - y0) * .5;
+    d += ` C${x0},${y0 + my} ${x1},${y1 - my} ${x1},${y1}`;
+  }
+  P.forEach(p => p.setAttribute('d', d));
+  L = pathEl.getTotalLength();
+  P.forEach(p => { p.style.strokeDasharray = L; });
+  // nodos: longitud del hilo a la que se encienden (por su altura)
+  $$('[data-node]').forEach(n => { n._y = absY(n) + n.offsetHeight * .3; });
+  update();
+}
+function lenAtY(y) { // el hilo baja casi siempre: búsqueda binaria por altura
+  let lo = 0, hi = L;
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; pathEl.getPointAtLength(m).y < y ? lo = m : hi = m; }
+  return lo;
+}
+function update() {
+  if (!L) return;
+  const tipY = scrollY + innerHeight * (REDUCE ? 10 : .62);
+  const len = Math.min(L, lenAtY(tipY));
+  P.forEach(p => p.style.strokeDashoffset = L - len);
+  const pt = pathEl.getPointAtLength(len);
+  pulso.style.transform = `translate(${pt.x}px,${pt.y}px)`;
+  pulso.style.opacity = (len > 4 && len < L - 4 && !REDUCE) ? 1 : 0;
+  $$('[data-node]').forEach(n => { if (!n.classList.contains('lit') && tipY > n._y) { n.classList.add('lit'); n._onlit && n._onlit(); } });
+  // carril
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#rail .fill').style.height = (100 * scrollY / max) + '%';
+}
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', () => { clearTimeout(build._t); build._t = setTimeout(build, 150); });
+addEventListener('load', build); setTimeout(build, 600); setTimeout(build, 2500);
+if (document.fonts) document.fonts.ready.then(build);
+new ResizeObserver(() => { clearTimeout(build._r); build._r = setTimeout(build, 200); }).observe(document.querySelector('main'));
+
+/* carril: posición de cada capítulo y capítulo actual */
+function railPos() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $$('#rail a').forEach(a => { const s = $('#' + a.dataset.sec); a.style.top = Math.min(100, 100 * absY(s) / max) + '%'; });
+}
+addEventListener('load', railPos);
+$$('#rail a').forEach(a => ScrollTrigger.create({ trigger: '#' + a.dataset.sec, start: 'top 55%', end: 'bottom 55%',
+  onToggle: s => { if (s.isActive) { $$('#rail a').forEach(b => b.classList.remove('now')); a.classList.add('now'); } },
+  onEnter: () => a.classList.add('on') }));
+
+/* empalmes del salto: aparecen al entrar (el hilo va por detrás del papel) */
+$$('[data-reveal] li').forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 80%', once: true, onEnter: () => setTimeout(() => li.classList.add('lit'), i * 120) }));
+
+/* cifras que ruedan cuando el pulso pasa por ellas */
+$$('[data-count]').forEach(el => {
+  const n = +el.dataset.count, pre = el.dataset.pre || '', box = el.closest('[data-node]');
+  const fmt = v => pre + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  if (REDUCE) { el.textContent = fmt(n); return; }
+  box._onlit = () => { const o = { v: 0 }; gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v) }); };
+});
+
+/* ---------- servicios: el que cruza la línea del hilo se enciende ---------- */
+const items = $$('.svc-list li'), panel = $('.svc-panel');
+items.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 52%', end: 'bottom 52%',
+  onToggle: s => { if (!s.isActive) return; items.forEach(x => x.classList.remove('on')); li.classList.add('on');
+    panel.querySelector('.n').textContent = String(i + 1).padStart(2, '0') + ' / 08';
+    const d = panel.querySelector('.d'); d.style.opacity = 0; setTimeout(() => { d.textContent = li.dataset.d; d.style.opacity = 1; }, 160); } }));
+items[0].classList.add('on'); panel.querySelector('.d').textContent = items[0].dataset.d;
+
+/* ---------- productos: la tarjeta de debajo se aleja e inclina cuando llega la siguiente ---------- */
+if (!REDUCE) {
+  const cards = $$('.pcard');
+  cards.forEach((c, i) => { if (i === cards.length - 1) return;
+    gsap.to(c, { scale: .9, rotate: i % 2 ? 1.5 : -1.5, '--dim': .7, ease: 'none',
+      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 14%', scrub: true } }); });
+}
+
+/* ---------- newsletter (prototipo) ---------- */
+$('#newsletter form').addEventListener('submit', e => { e.preventDefault(); $('#newsletter .ok').style.display = 'block'; e.target.reset(); });
+
+/* ---------- la chispa: el scroll mueve el vídeo y termina en destello ---------- */
+const v = $('#la-chispa video');
+// el vídeo se carga entero en memoria: así se puede mover a cualquier punto con el scroll en cualquier servidor
+fetch(v.dataset.src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); })
+  .catch(() => { v.src = v.dataset.src; });
+if (!REDUCE) {
+  const st = { p: 0 };
+  ScrollTrigger.create({ trigger: '#la-chispa', start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: s => {
+      const p = s.progress;
+      if (v.duration) { const t = Math.min(v.duration - .05, p * 1.12 * v.duration); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; }
+      gsap.set('#la-chispa .txt', { opacity: p < .45 ? 1 : Math.max(0, 1 - (p - .45) * 4), scale: 1 + p * .15 });
+      gsap.set('#la-chispa .flash', { opacity: p < .8 ? 0 : p < .88 ? (p - .8) / .08 : Math.max(0, 1 - (p - .88) / .12) });
+      gsap.set('#la-chispa video', { opacity: p < .88 ? 1 : 0 });
+    } });
+}
+})();
+</script>
+</body>
+</html>
