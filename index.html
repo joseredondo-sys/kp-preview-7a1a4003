@@ -883,7 +883,7 @@ if (!REDUCE) {
   /* datos: en el hosting, api/videos.php (caché de 30 min); en la vista previa, la copia fija videos.json */
   async function cargar() {
     for (const u of ['api/videos.php', 'videos.json']) {
-      try { const r = await fetch(u); if (!r.ok) continue; const d = await r.json(); if (d.largos && d.largos.length) return d; } catch (e) { /* siguiente fuente */ }
+      try { const r = await fetch(u, { signal: AbortSignal.timeout(6000) }); if (!r.ok) continue; const d = await r.json(); if (d.largos && d.largos.length) return d; } catch (e) { /* siguiente fuente */ }
     }
     return null;
   }
